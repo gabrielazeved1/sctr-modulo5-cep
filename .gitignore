@@ -1,0 +1,14 @@
+# saida da compilacao e dos testes
+bin/
+obj/
+TestResults/
+
+# gerados ao rodar os programas (logs e ruas do openstreetmap baixadas)
+logs/
+mapa/
+
+# editor e sistema
+.vs/
+.vscode/
+*.user
+.DS_Store

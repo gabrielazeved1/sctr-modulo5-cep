@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:tela="using:M5.Cep.Tela"
+        x:Class="M5.Cep.Tela.JanelaCep"
+        x:DataType="tela:JanelaCep"
+        Title="Módulo 5a - CEP" Width="1120" Height="820" Background="White">
+
+    <Window.Styles>
+        <Style Selector="Border.secao">
+            <Setter Property="Background" Value="#F4F4F4" />
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="6" />
+        </Style>
+        <Style Selector="TextBlock.titulo">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#2B5797" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style Selector="TextBlock.cabecalho">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="MinWidth" Value="90" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="*,Auto" Margin="8">
+    <TabControl Grid.Row="0" x:Name="Abas">
+    <TabItem Header="Operação">
+
+    <Grid RowDefinitions="Auto,Auto,*,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,*">
+            <Border Grid.Column="0" Classes="secao">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                    <TextBlock Text="Estado: " VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" x:Name="TextoEstado" FontWeight="Bold" VerticalAlignment="Center" />
+                    <Ellipse Grid.Column="2" x:Name="LuzEstado" Width="14" Height="14" Margin="8,0" HorizontalAlignment="Left" />
+                    <TextBlock Grid.Column="3" x:Name="TextoSessao" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <Border Grid.Column="1" Classes="secao">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="BotaoIniciar" Content="Iniciar" />
+                    <Button x:Name="BotaoParar" Content="Parar" />
+                    <Button x:Name="BotaoTentar" Content="Tentar novamente" />
+                    <Button x:Name="BotaoSair" Content="Sair" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*">
+            <Border Grid.Column="0" Classes="secao">
+                <StackPanel>
+                    <TextBlock Classes="titulo" Text="Parâmetros" />
+                    <TextBlock x:Name="TextoParametros" LineHeight="22" />
+                    <TextBlock Text="Fixos na versão 1.0 (requisito 2.6, prioridade 2)" Foreground="Gray" FontSize="12" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="secao">
+                <StackPanel>
+                    <TextBlock Classes="titulo" Text="Recepção" />
+                    <TextBlock x:Name="TextoRecepcao" LineHeight="22" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="secao">
+                <StackPanel>
+                    <TextBlock Classes="titulo" Text="Pacotes por segundo (últimos 60 s)" />
+                    <tela:GraficoRecepcao x:Name="Grafico" Height="140" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="secao">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Classes="titulo" Text="Alarmes ativos" />
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="100,140,260,100,*">
+                    <TextBlock Grid.Column="0" Classes="cabecalho" Text="idAlarme" />
+                    <TextBlock Grid.Column="1" Classes="cabecalho" Text="Casas sem energia" />
+                    <TextBlock Grid.Column="2" Classes="cabecalho" Text="Centro" />
+                    <TextBlock Grid.Column="3" Classes="cabecalho" Text="Raio" />
+                    <TextBlock Grid.Column="4" Classes="cabecalho" Text="Desde" />
+                </Grid>
+                <ScrollViewer>
+
+                    <ItemsControl x:Name="ListaAlarmes">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="tela:LinhaAlarme">
+                                <Grid ColumnDefinitions="100,140,260,100,*" Margin="0,3">
+                                    <TextBlock Grid.Column="0" Text="{Binding Id}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Casas}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Centro}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Raio}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Desde}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="3" Classes="secao">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Classes="titulo" Text="Histórico" />
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="100,140,130,130,*">
+                    <TextBlock Grid.Column="0" Classes="cabecalho" Text="idAlarme" />
+                    <TextBlock Grid.Column="1" Classes="cabecalho" Text="Casas" />
+                    <TextBlock Grid.Column="2" Classes="cabecalho" Text="Início" />
+                    <TextBlock Grid.Column="3" Classes="cabecalho" Text="Fim" />
+                    <TextBlock Grid.Column="4" Classes="cabecalho" Text="Motivo" />
+                </Grid>
+                <ScrollViewer>
+                    <ItemsControl x:Name="ListaHistorico">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="tela:LinhaHistorico">
+                                <Grid ColumnDefinitions="100,140,130,130,*" Margin="0,3">
+                                    <TextBlock Grid.Column="0" Text="{Binding Id}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Casas}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Inicio}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Fim}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Motivo}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="4" ColumnDefinitions="2*,*">
+            <Border Grid.Column="0" Classes="secao">
+                <TextBlock x:Name="TextoEnvio" />
+            </Border>
+            <Border Grid.Column="1" Classes="secao">
+                <TextBlock x:Name="TextoLatencia" />
+            </Border>
+        </Grid>
+
+    </Grid>
+    </TabItem>
+
+    <TabItem Header="Histórico de recepção">
+        <Border Classes="secao">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Classes="titulo" Text="Pacotes recebidos em janelas de 10 s" />
+                <TextBlock DockPanel.Dock="Top" x:Name="TextoHistoricoRecepcao" Foreground="Gray"
+                           TextWrapping="Wrap" Margin="0,0,0,8" />
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="290,100,100,80,90,90,140,80,*">
+                    <TextBlock Grid.Column="0" Classes="cabecalho" Text="Janela" />
+                    <TextBlock Grid.Column="1" Classes="cabecalho" Text="Recebidos" />
+                    <TextBlock Grid.Column="2" Classes="cabecalho" Text="Telemetria" />
+                    <TextBlock Grid.Column="3" Classes="cabecalho" Text="Quedas" />
+                    <TextBlock Grid.Column="4" Classes="cabecalho" Text="Retomadas" />
+                    <TextBlock Grid.Column="5" Classes="cabecalho" Text="Média/s" />
+                    <TextBlock Grid.Column="6" Classes="cabecalho" Text="Menor / maior s" />
+                    <TextBlock Grid.Column="7" Classes="cabecalho" Text="Perdidos" />
+                    <TextBlock Grid.Column="8" Classes="cabecalho" Text="Inválidos" />
+                </Grid>
+                <ScrollViewer>
+                    <ItemsControl x:Name="ListaJanelas">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="tela:LinhaJanela">
+                                <Grid ColumnDefinitions="290,100,100,80,90,90,140,80,*" Margin="0,3">
+                                    <TextBlock Grid.Column="0" Text="{Binding Janela}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Recebidos}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Telemetria}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Quedas}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Retomadas}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Media}" />
+                                    <TextBlock Grid.Column="6" Text="{Binding MenorMaior}" />
+                                    <TextBlock Grid.Column="7" Text="{Binding Perdidos}" />
+                                    <TextBlock Grid.Column="8" Text="{Binding Invalidos}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </TabItem>
+    </TabControl>
+
+        <TextBlock Grid.Row="1" x:Name="TextoAviso" Margin="10,4" Foreground="Gray" TextWrapping="Wrap" />
+    </Grid>
+</Window>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="M5.Cep/M5.Cep.csproj" />
+  <Project Path="M5.Comum/M5.Comum.csproj" />
+  <Project Path="M5.Ferramentas/M5.Ferramentas.csproj" />
+  <Project Path="M5.Gerador/M5.Gerador.csproj" />
+  <Project Path="M5.Testes/M5.Testes.csproj" />
+</Solution>
